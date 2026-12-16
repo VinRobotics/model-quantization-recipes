@@ -1,0 +1,236 @@
+{
+  "pytorch": {
+    "static_1f": {
+      "median_ms": 253.7,
+      "p90_ms": 283.7,
+      "hz": 3.94,
+      "watts": {
+        "VDD_GPU": 15.6,
+        "VIN": 42.7
+      }
+    },
+    "static_4f": {
+      "median_ms": 372.4,
+      "p90_ms": 379.3,
+      "hz": 2.69,
+      "watts": {
+        "VDD_GPU": 28.8,
+        "VIN": 58.8
+      }
+    },
+    "static_8f": {
+      "median_ms": 431.7,
+      "p90_ms": 451.2,
+      "hz": 2.32,
+      "watts": {
+        "VDD_GPU": 30.8,
+        "VIN": 64.2
+      }
+    },
+    "closed_loop": {
+      "calls": 80,
+      "median_ms": 432.6,
+      "p90_ms": 458.3,
+      "hz": 2.31,
+      "watts": {
+        "VDD_GPU": 30.9,
+        "VIN": 64.2
+      }
+    },
+    "waypoint_diff_m": {
+      "mean": 0.0,
+      "max": 0.0,
+      "final_mean": 0.0
+    },
+    "speedup_closed_loop": 1.0,
+    "speedup_static_8f": 1.0
+  },
+  "pytorch_optimized": {
+    "static_1f": {
+      "median_ms": 119.2,
+      "p90_ms": 120.5,
+      "hz": 8.39,
+      "watts": {
+        "VDD_GPU": 26.4,
+        "VIN": 59.1
+      }
+    },
+    "static_4f": {
+      "median_ms": 238.5,
+      "p90_ms": 238.9,
+      "hz": 4.19,
+      "watts": {
+        "VDD_GPU": 37.4,
+        "VIN": 72.9
+      }
+    },
+    "static_8f": {
+      "median_ms": 312.7,
+      "p90_ms": 319.7,
+      "hz": 3.2,
+      "watts": {
+        "VDD_GPU": 37.8,
+        "VIN": 74.7
+      }
+    },
+    "closed_loop": {
+      "calls": 80,
+      "median_ms": 254.8,
+      "p90_ms": 275.6,
+      "hz": 3.92,
+      "watts": {
+        "VDD_GPU": 36.1,
+        "VIN": 71.6
+      }
+    },
+    "waypoint_diff_m": {
+      "mean": 0.0013,
+      "max": 0.0441,
+      "final_mean": 0.0019
+    },
+    "speedup_closed_loop": 1.7,
+    "speedup_static_8f": 1.38
+  },
+  "tensorrt_fp16": {
+    "static_1f": {
+      "median_ms": 76.9,
+      "p90_ms": 77.6,
+      "hz": 13.0,
+      "watts": {
+        "VDD_GPU": 28.0,
+        "VIN": 74.6
+      }
+    },
+    "static_4f": {
+      "median_ms": 154.5,
+      "p90_ms": 158.1,
+      "hz": 6.47,
+      "watts": {
+        "VDD_GPU": 50.8,
+        "VIN": 74.6
+      }
+    },
+    "static_8f": {
+      "median_ms": 192.0,
+      "p90_ms": 192.8,
+      "hz": 5.21,
+      "watts": {
+        "VDD_GPU": 51.9,
+        "VIN": 92.9
+      }
+    },
+    "closed_loop": {
+      "calls": 80,
+      "median_ms": 147.7,
+      "p90_ms": 160.9,
+      "hz": 6.77,
+      "watts": {
+        "VDD_GPU": 46.9,
+        "VIN": 85.0
+      }
+    },
+    "waypoint_diff_m": {
+      "mean": 0.0128,
+      "max": 0.2601,
+      "final_mean": 0.0192
+    },
+    "speedup_closed_loop": 2.93,
+    "speedup_static_8f": 2.25
+  },
+  "tensorrt_fp8llm": {
+    "static_1f": {
+      "median_ms": 71.4,
+      "p90_ms": 72.0,
+      "hz": 14.0,
+      "watts": {
+        "VDD_GPU": 26.2,
+        "VIN": 66.4
+      }
+    },
+    "static_4f": {
+      "median_ms": 136.8,
+      "p90_ms": 141.7,
+      "hz": 7.31,
+      "watts": {
+        "VDD_GPU": 48.4,
+        "VIN": 84.8
+      }
+    },
+    "static_8f": {
+      "median_ms": 171.0,
+      "p90_ms": 171.4,
+      "hz": 5.85,
+      "watts": {
+        "VDD_GPU": 49.7,
+        "VIN": 98.1
+      }
+    },
+    "closed_loop": {
+      "calls": 80,
+      "median_ms": 128.2,
+      "p90_ms": 142.2,
+      "hz": 7.8,
+      "watts": {
+        "VDD_GPU": 42.5,
+        "VIN": 81.9
+      }
+    },
+    "waypoint_diff_m": {
+      "mean": 0.0304,
+      "max": 0.6723,
+      "final_mean": 0.0483
+    },
+    "speedup_closed_loop": 3.37,
+    "speedup_static_8f": 2.52
+  },
+  "tensorrt_fp8": {
+    "static_1f": {
+      "median_ms": 68.4,
+      "p90_ms": 68.9,
+      "hz": 14.62,
+      "watts": {
+        "VDD_GPU": 23.5,
+        "VIN": 77.5
+      }
+    },
+    "static_4f": {
+      "median_ms": 121.9,
+      "p90_ms": 122.5,
+      "hz": 8.2,
+      "watts": {
+        "VDD_GPU": 44.6,
+        "VIN": 84.0
+      }
+    },
+    "static_8f": {
+      "median_ms": 147.7,
+      "p90_ms": 155.0,
+      "hz": 6.77,
+      "watts": {
+        "VDD_GPU": 45.1,
+        "VIN": 84.5
+      }
+    },
+    "closed_loop": {
+      "calls": 80,
+      "median_ms": 130.3,
+      "p90_ms": 139.0,
+      "hz": 7.67,
+      "watts": {
+        "VDD_GPU": 36.5,
+        "VIN": 74.7
+      }
+    },
+    "waypoint_diff_m": {
+      "mean": 0.0305,
+      "max": 0.509,
+      "final_mean": 0.0489
+    },
+    "speedup_closed_loop": 3.32,
+    "speedup_static_8f": 2.92
+  },
+  "conditions": {
+    "attn": "flash_attention_2",
+    "torch": "2.10.0+cu130"
+  }
+}

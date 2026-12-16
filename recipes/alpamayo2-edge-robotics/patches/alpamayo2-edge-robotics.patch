@@ -1,0 +1,50 @@
+diff --git a/evaluation/VLN-CE/scripts/eval_g1.sh b/evaluation/VLN-CE/scripts/eval_g1.sh
+index 785bb39..e26bebb 100644
+--- a/evaluation/VLN-CE/scripts/eval_g1.sh
++++ b/evaluation/VLN-CE/scripts/eval_g1.sh
+@@ -107,7 +107,9 @@ for task in "${selected_tasks[@]}"; do
+         flags=(); measure=body_collision
+         if [[ $setting == physical ]]; then flags=(--scene-collision); measure=scene_blocked; fi
+         args=(--task "$task" --mode g1 --physics
+-              --shards "$((GPUS / 2))" --measures "$measure" --episodes-file "$episodes" "${flags[@]}")
++              --shards "$(( GPUS / 2 > 0 ? GPUS / 2 : 1 ))" --measures "$measure" --episodes-file "$episodes" "${flags[@]}")
++        # One GPU for the simulator and the policy server (G1_SHARE_GPU=1).
++        if [[ ${G1_SHARE_GPU:-0} == 1 ]]; then args+=(--share-gpu); fi
+         runs=("$root"/*/run.env)
+         ((${#runs[@]} <= 1)) || fatal "multiple runs in $root; choose a separate --out"
+         if ((${#runs[@]})); then args+=(--resume "${runs[0]%/run.env}"); fi
+diff --git a/evaluation/VLN-CE/vlnce_eval/policy/server.py b/evaluation/VLN-CE/vlnce_eval/policy/server.py
+index 3ef6eb0..99567c9 100644
+--- a/evaluation/VLN-CE/vlnce_eval/policy/server.py
++++ b/evaluation/VLN-CE/vlnce_eval/policy/server.py
+@@ -205,7 +205,7 @@ class PolicyService:
+             self.checkpoint_dir,
+             device=device,
+             dtype=torch.bfloat16,
+-            attn_implementation="flash_attention_2",
++            attn_implementation=os.environ.get("VLNCE_ATTN_IMPL", "flash_attention_2"),
+         )
+         # The digests say what was loaded only if no file changed or was added in between.
+         after = file_stamps(files)
+@@ -236,6 +236,21 @@ class PolicyService:
+             "action_mean": config.action_mean[row],
+             "action_std": config.action_std[row],
+         }
++        # VLNCE_FAST=<dir with fast_expert.py> swaps in the CUDA-graph expert.
++        if os.environ.get("VLNCE_FAST"):
++            import sys
++
++            sys.path.insert(0, os.environ["VLNCE_FAST"])
++            from fast_expert import patch_policy
++
++            patch_policy(self.policy)
++            self.recipe["fast_expert"] = os.environ.get("VLNCE_FAST_TAG", "cuda_graph_vitcache_v1")
++        # VLNCE_TRT=<engines dir> runs ViT + LLM prefill + action expert on TensorRT engines.
++        if os.environ.get("VLNCE_TRT"):
++            from robotics_trt import patch_policy_trt
++
++            patch_policy_trt(self.policy, os.environ["VLNCE_TRT"])
++            self.recipe["trt_engines"] = os.environ["VLNCE_TRT"]
+         self.versions = {"torch": torch.__version__, "transformers": transformers.__version__}
+         self.source = model_source_identity()
+         self.load_s = time.perf_counter() - started
