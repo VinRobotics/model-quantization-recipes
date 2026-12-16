@@ -81,6 +81,14 @@ qwen36-moe-35b-nvfp4 = [
   "nvidia-modelopt[all]==0.39.0",
   "safetensors==0.7.0",
 ]
+# The FP8 conversion runs on CPU. Serving uses the container in recipes/qwen4-moe-35b-thor/docker.
+qwen4-moe-35b-thor = [
+  "torch>=2.10.0",
+  "huggingface-hub>=0.36.0",
+  "numpy>=1.26.0",
+  "packaging>=24.0",
+  "safetensors>=0.7.0",
+]
 cosmos-reason2 = [
   "torch>=2.10.0",
   "torchvision>=0.25.0",
