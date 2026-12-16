@@ -1,0 +1,3 @@
+# The quantization pass runs on CPU; any recent PyTorch build works.
+# CPU-only wheel: pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.10.0

@@ -28,6 +28,7 @@ The repository currently includes:
 | `recipes/qwen36-27b/` | Universal causal LLM quantization with llmcompressor | `uv sync --extra qwen36-27b` |
 | `recipes/qwen38-27b/` | FP8 and NVFP4 quantization for Qwen3.8-27B, a hybrid Gated-DeltaNet vision-language model, with llmcompressor | `uv sync --extra qwen38-27b` |
 | `recipes/qwen36-moe-35b-nvfp4/` | INT8, FP8, and NVFP4 quantization for hybrid MoE models | `uv sync --extra qwen36-moe-35b-nvfp4` |
+| `recipes/qwen4-moe-35b-thor/` | Mixed NVFP4 / FP8 quantization and vLLM deployment of Qwen4-35B-A3B on NVIDIA Jetson AGX Thor | `uv sync --extra qwen4-moe-35b-thor` |
 | `recipes/cosmos-reason2/` | NVFP4 quantization for Cosmos Reason2 (2B, 8B) with llmcompressor and Hugging Face export | `uv sync --extra cosmos-reason2` |
 | `recipes/internvla-n1-dualvln/` | FP8 quantization and TensorRT-Edge-LLM deployment for InternVLA-N1-DualVLN, a dual-system vision-language navigation model, on NVIDIA Jetson Thor | `uv sync --extra internvla-n1-dualvln` |
 
@@ -53,6 +54,7 @@ uv sync --extra qwen3-asr
 uv sync --extra qwen36-27b
 uv sync --extra qwen38-27b
 uv sync --extra qwen36-moe-35b-nvfp4
+uv sync --extra qwen4-moe-35b-thor
 uv sync --extra cosmos-reason2
 uv sync --extra internvla-n1-dualvln
 ```
@@ -116,6 +118,16 @@ python3 quantize.py \
   --model_path ./model \
   --output_path ./model-fp8 \
   --quant_dtype fp8
+```
+
+### Qwen4 MoE 35B on Jetson AGX Thor
+
+```bash
+cd recipes/qwen4-moe-35b-thor
+pip install -r requirements-torch.txt -r requirements.txt
+bash quantize.sh
+docker build -f docker/Dockerfile.thor -t vllm-qwen4-thor:cu132 docker
+MODEL_PATH=./outputs/Qwen4-35B-A3B-NVFP4-FP8dense serve/serve.sh optimized
 ```
 
 ### Qwen3-ASR
@@ -199,7 +211,8 @@ For the edge results, Jetson measurements use unified memory while RTX measureme
 │   ├── qwen3-asr/
 │   ├── qwen36-27b/
 │   ├── qwen36-moe-35b-nvfp4/
-│   └── qwen38-27b/
+│   ├── qwen38-27b/
+│   └── qwen4-moe-35b-thor/
 └── README.md
 ```
 
