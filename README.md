@@ -30,6 +30,7 @@ The repository currently includes:
 | `recipes/qwen36-moe-35b-nvfp4/` | INT8, FP8, and NVFP4 quantization for hybrid MoE models | `uv sync --extra qwen36-moe-35b-nvfp4` |
 | `recipes/cosmos-reason2/` | NVFP4 quantization for Cosmos Reason2 (2B, 8B) with llmcompressor and Hugging Face export | `uv sync --extra cosmos-reason2` |
 | `recipes/internvla-n1-dualvln/` | FP8 quantization and TensorRT-Edge-LLM deployment for InternVLA-N1-DualVLN, a dual-system vision-language navigation model, on NVIDIA Jetson Thor | `uv sync --extra internvla-n1-dualvln` |
+| `recipes/alpamayo2-edge-robotics/` | FP16 and FP8 TensorRT-Edge-LLM deployment, optimized PyTorch inference, and closed-loop evaluation of Alpamayo 2 Edge for Robotics on NVIDIA Jetson AGX Thor | `uv sync --extra alpamayo2-edge-robotics` |
 
 ## Architecture
 
@@ -55,6 +56,7 @@ uv sync --extra qwen38-27b
 uv sync --extra qwen36-moe-35b-nvfp4
 uv sync --extra cosmos-reason2
 uv sync --extra internvla-n1-dualvln
+uv sync --extra alpamayo2-edge-robotics
 ```
 
 ## Quick Start
@@ -164,6 +166,21 @@ The recipe is split by dependency boundary:
 Acceptance is measured on `z_latents` cosine (the System 2 → System 1 bridge), not on text
 fluency — a checkpoint can caption correctly and still navigate wrongly.
 
+### Alpamayo 2 Edge for Robotics
+
+```bash
+cd recipes/alpamayo2-edge-robotics
+
+source env.sh
+scripts/fetch_sources.sh        # pinned NVIDIA sources, checkpoint, sample frames
+scripts/start_container.sh      # TensorRT 11.3
+scripts/export_onnx.sh fp16
+$DOCKER exec -e A2ER_WORK "$A2ER_CONTAINER" "$RECIPE_DIR/scripts/build_engines.sh" fp16
+```
+
+The Python environments, the FP8 engines and the closed-loop evaluation are described in the
+recipe's README.
+
 ## Benchmark and Results
 
 Representative results from `recipes/qwen3-asr/`:
@@ -193,6 +210,7 @@ For the edge results, Jetson measurements use unified memory while RTX measureme
 ├── CONTRIBUTING.md
 ├── recipes/
 │   ├── _template/
+│   ├── alpamayo2-edge-robotics/
 │   ├── cosmos-reason2/
 │   ├── gemma4/
 │   ├── internvla-n1-dualvln/
