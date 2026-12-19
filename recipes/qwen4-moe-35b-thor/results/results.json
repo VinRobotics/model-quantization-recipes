@@ -1,0 +1,191 @@
+{
+  "hardware": "Jetson AGX Thor Developer Kit, JetPack 7.1 (L4T R38.4), MAXN",
+  "image": "vllm/vllm-openai:qwen4-arm64-cu132@sha256:d835af2c76ac370346ada7d8e8e61152fbf0a401b03f7732be3039fb49951d67",
+  "profiles": {
+    "baseline": {
+      "checkpoint": "Qwen/Qwen4-35B-A3B",
+      "ngram_on_nvme": true,
+      "weights_in_memory_gib": 66.31,
+      "text_decode_tok_s": [
+        {
+          "mean": 30.6,
+          "prompts": [
+            29.3,
+            29.3,
+            29.3,
+            34.6
+          ]
+        },
+        {
+          "mean": 35.3,
+          "prompts": [
+            35.3,
+            35.3,
+            35.3,
+            35.3
+          ]
+        }
+      ],
+      "multicam": [
+        {
+          "scene": "crosswalk",
+          "output_tokens": 149,
+          "decode_tok_s": 34.54,
+          "board_power_w": 67.7
+        },
+        {
+          "scene": "rain",
+          "output_tokens": 215,
+          "decode_tok_s": 34.64,
+          "board_power_w": 67.6
+        },
+        {
+          "scene": "city_street",
+          "output_tokens": 214,
+          "decode_tok_s": 34.42,
+          "board_power_w": 67.9
+        }
+      ]
+    },
+    "optimized": {
+      "checkpoint": "NVFP4 experts + FP8 dense",
+      "ngram_on_nvme": true,
+      "weights_in_memory_gib": 23.57,
+      "text_decode_tok_s": [
+        {
+          "mean": 65.8,
+          "prompts": [
+            61.3,
+            68.8,
+            51.7,
+            81.2
+          ]
+        },
+        {
+          "mean": 74.2,
+          "prompts": [
+            70.4,
+            82.9,
+            62.4,
+            81.2
+          ]
+        }
+      ],
+      "serving_isl2048_osl128": [
+        {
+          "concurrency": 1,
+          "output_tok_s": 44.7,
+          "median_ttft_ms": 407.68,
+          "median_tpot_ms": 17.49,
+          "mtp_acceptance_length": 1.71
+        },
+        {
+          "concurrency": 4,
+          "output_tok_s": 97.64,
+          "median_ttft_ms": 762.92,
+          "median_tpot_ms": 31.09,
+          "mtp_acceptance_length": 2.03
+        },
+        {
+          "concurrency": 16,
+          "output_tok_s": 139.45,
+          "median_ttft_ms": 1481.07,
+          "median_tpot_ms": 97.11,
+          "mtp_acceptance_length": 1.84
+        }
+      ],
+      "multicam": [
+        {
+          "scene": "crosswalk",
+          "output_tokens": 146,
+          "decode_tok_s": 59.41,
+          "board_power_w": 63.1
+        },
+        {
+          "scene": "rain",
+          "output_tokens": 140,
+          "decode_tok_s": 57.04,
+          "board_power_w": 61.5
+        },
+        {
+          "scene": "city_street",
+          "output_tokens": 159,
+          "decode_tok_s": 53.67,
+          "board_power_w": 61.9
+        }
+      ],
+      "needle": [
+        {
+          "depth": 0.15,
+          "prompt_tokens": 113499,
+          "correct": true,
+          "latency_s": 24.9
+        },
+        {
+          "depth": 0.85,
+          "prompt_tokens": 113499,
+          "correct": true,
+          "latency_s": 24.9
+        }
+      ],
+      "perplexity_3_texts": 3.5258
+    },
+    "optimized_ngram_in_ram": {
+      "checkpoint": "NVFP4 experts + FP8 dense",
+      "ngram_on_nvme": false,
+      "text_decode_tok_s": [
+        {
+          "mean": 62.3,
+          "prompts": [
+            57.2,
+            63.6,
+            52.5,
+            75.9
+          ]
+        },
+        {
+          "mean": 74.8,
+          "prompts": [
+            68.9,
+            83.5,
+            62.4,
+            84.2
+          ]
+        }
+      ],
+      "serving_isl2048_osl128": [
+        {
+          "concurrency": 1,
+          "output_tok_s": 55.8,
+          "median_ttft_ms": 344.48,
+          "median_tpot_ms": 16.11,
+          "mtp_acceptance_length": 2.12
+        },
+        {
+          "concurrency": 4,
+          "output_tok_s": 92.83,
+          "median_ttft_ms": 549.47,
+          "median_tpot_ms": 34.87,
+          "mtp_acceptance_length": 1.78
+        },
+        {
+          "concurrency": 16,
+          "output_tok_s": 153.69,
+          "median_ttft_ms": 934.11,
+          "median_tpot_ms": 85.03,
+          "mtp_acceptance_length": 1.86
+        }
+      ],
+      "perplexity_3_texts": 3.5246,
+      "accuracy": {
+        "gsm8k": 96.06,
+        "mmmu_val": 74.11
+      }
+    }
+  },
+  "reference_accuracy_bf16": {
+    "gsm8k": 95.83,
+    "mmmu_val": 74.56,
+    "source": "https://huggingface.co/vrfai/Qwen4-35B-A3B-NVFP4"
+  }
+}

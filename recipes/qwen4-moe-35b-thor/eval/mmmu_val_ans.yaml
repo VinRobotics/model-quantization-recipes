@@ -1,0 +1,18 @@
+task: mmmu_val_ans
+dataset_path: lmms-lab-encoder/MMMU
+test_split: validation
+output_type: generate_until
+doc_to_visual: !function answer_utils.mmmu_doc_to_visual
+doc_to_text: !function answer_utils.doc_to_text
+doc_to_target: "answer"
+doc_to_messages: !function answer_utils.doc_to_messages
+process_results: !function answer_utils.process_results
+metric_list:
+  - metric: mmmu_acc
+    aggregation: !function answer_utils.mmmu_aggregate_results
+    higher_is_better: true
+lmms_eval_specific_kwargs:
+  default:
+    prompt_type: "format"
+    multiple_choice_prompt: "Answer with the option's letter from the given choices directly."
+    open_ended_prompt: "Answer the question using a single word or phrase."
