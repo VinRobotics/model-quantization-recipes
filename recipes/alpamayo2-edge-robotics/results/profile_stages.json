@@ -1,0 +1,74 @@
+{
+  "pytorch": {
+    "static_8f": {
+      "pack": 32.7,
+      "total": 462.7,
+      "vit": 92.6,
+      "llm": 119.8,
+      "expert": 216.3,
+      "other": 1.3
+    },
+    "closed_loop": {
+      "pack": 32.1,
+      "total": 435.7,
+      "vit": 92.5,
+      "llm": 119.4,
+      "expert": 190.8,
+      "other": 0.9
+    }
+  },
+  "pytorch_optimized": {
+    "static_8f": {
+      "pack": 31.6,
+      "total": 318.0,
+      "vit": 89.2,
+      "llm": 121.5,
+      "expert": 75.4,
+      "other": 0.3
+    },
+    "closed_loop": {
+      "pack": 29.7,
+      "total": 258.4,
+      "vit": 36.1,
+      "llm": 119.3,
+      "expert": 75.5,
+      "other": 0.0
+    }
+  },
+  "tensorrt_fp16": {
+    "static_8f": {
+      "pack": 29.5,
+      "total": 189.1,
+      "vit": 63.1,
+      "llm": 42.8,
+      "expert": 31.6,
+      "other": 22.1
+    },
+    "closed_loop": {
+      "pack": 23.3,
+      "total": 149.7,
+      "vit": 29.8,
+      "llm": 42.8,
+      "expert": 31.7,
+      "other": 22.1
+    }
+  },
+  "tensorrt_fp8llm": {
+    "static_8f": {
+      "pack": 28.0,
+      "total": 170.2,
+      "vit": 62.2,
+      "llm": 26.4,
+      "expert": 31.6,
+      "other": 22.0
+    },
+    "closed_loop": {
+      "pack": 30.0,
+      "total": 132.7,
+      "vit": 29.0,
+      "llm": 26.5,
+      "expert": 31.6,
+      "other": 15.6
+    }
+  }
+}

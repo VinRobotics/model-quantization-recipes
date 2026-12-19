@@ -1,0 +1,53 @@
+diff --git a/recipes/alpamayo2edge_edgellm/host/shim.py b/recipes/alpamayo2edge_edgellm/host/shim.py
+index 3d46e25..fad7abd 100644
+--- a/recipes/alpamayo2edge_edgellm/host/shim.py
++++ b/recipes/alpamayo2edge_edgellm/host/shim.py
+@@ -96,7 +96,7 @@ def main(
+ ) -> None:
+     out.mkdir(parents=True, exist_ok=True)
+     release = json.load(open(src / "config.json"))
+-    if release.get("model_type") == "alpamayo2_edge":
++    if release.get("model_type") in ("alpamayo2_edge", "alpamayo2_edge_robotics"):
+         json.dump(release["vlm_config"], open(out / "config.json", "w"), indent=2)
+         shutil.copy2(src / "config.json", out / "alpamayo2_edge.config.json")
+     elif release.get("model_type") == "cosmos3_edge":  # quantized VLM from a --hf shim
+diff --git a/recipes/alpamayo2edge_edgellm/thor/build.py b/recipes/alpamayo2edge_edgellm/thor/build.py
+index 987aa3f..b62bcf8 100644
+--- a/recipes/alpamayo2edge_edgellm/thor/build.py
++++ b/recipes/alpamayo2edge_edgellm/thor/build.py
+@@ -33,12 +33,12 @@ RECIPE = Path(__file__).resolve().parents[1]
+ PINNED_SRC = RECIPE / "tensorrt-edge-llm"
+ TARGETS = ("NvInfer_edgellm_plugin", "llm_build", "visual_build")
+ 
+-MAX_INPUT_LEN = 5120  # 22 images x <=192 tokens + text + trajectory history
+-MAX_BATCH = 6  # trajectory candidates
++MAX_INPUT_LEN = 3072  # robotics: <= 8 frames (1 x 234 + 7 x 70 image tokens) + instruction
++MAX_BATCH = 1  # robotics: one observation, logits unused
+ IMAGE_TOKENS = {
+-    "min": 64,
+-    "max": MAX_BATCH * 22 * 192,
+-    "per_image": 192,
++    "min": 16,
++    "max": 4096,
++    "per_image": 1024,
+ }  # max is per batch; clips use 91 (side) / 180 (front) tokens per image
+ 
+ 
+@@ -82,7 +82,7 @@ def nvcc_version() -> str:
+ def main(onnx_dir: Path, logits_rows: int = MAX_BATCH) -> None:
+     work, trt = Path(os.environ["WORK"]), Path(os.environ["TENSORRT_ROOT"])
+     src, build = work / "edgellm" / "src", work / "edgellm" / "build"
+-    engines = work / "engines" / onnx_dir.name
++    engines = Path(os.environ.get("ENGINES_ROOT", work / "engines")) / onnx_dir.name
+     engines.mkdir(parents=True, exist_ok=True)
+     log = engines / "build.log"
+     report = {
+@@ -105,7 +105,7 @@ def main(onnx_dir: Path, logits_rows: int = MAX_BATCH) -> None:
+                 "Ninja",
+                 "-DCMAKE_BUILD_TYPE=Release",
+                 f"-DCMAKE_TOOLCHAIN_FILE={src / 'cmake/aarch64_linux_toolchain.cmake'}",
+-                "-DEMBEDDED_TARGET=auto-thor",
++                f"-DEMBEDDED_TARGET={os.environ.get('EDGELLM_EMBEDDED_TARGET', 'auto-thor')}",
+                 f"-DCUDA_CTK_VERSION={nvcc_version()}",
+                 f"-DTRT_PACKAGE_DIR={trt}",
+                 f"-DCURAND_KERNEL_INCLUDE_DIR={curand_include(work)}",
