@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="328" viewBox="0 0 1080 328" font-family="DejaVu Sans, sans-serif">
+  <title>Qwen3-ASR 1.7B performance on RTX 5090</title>
+  <desc>FP8 has the highest throughput, NVFP4 has the smallest weights, and BF16 has the lowest word error rate.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="0.5">
+      <stop stop-color="#10283b"/>
+      <stop offset="1" stop-color="#181831"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="328" rx="20" fill="url(#bg)"/>
+  <g fill="#f5f8ff" font-weight="bold">
+    <text x="34" y="46" font-size="26">Qwen3-ASR 1.7B</text>
+    <text x="1044" y="44" text-anchor="end" font-size="18" fill="#b9c9df">RTX 5090   ·   vLLM   ·   Concurrency 1</text>
+    <g font-size="20">
+      <text x="152" y="104">Throughput ↑</text>
+      <text x="468" y="104">Weight size ↓</text>
+      <text x="784" y="104">Word error rate ↓</text>
+      <text x="34" y="158">BF16</text>
+      <text x="34" y="209" fill="#54e7ce">FP8</text>
+      <text x="34" y="260" fill="#bca8ff">NVFP4</text>
+    </g>
+  </g>
+  <path d="M34 67H1046 M34 283H1046" stroke="#37435c"/>
+  <g stroke-width="16">
+    <path stroke="#9cb5d5" d="M152 151h107.94 M468 151h154.8 M784 151h102.76"/>
+    <path stroke="#54e7ce" d="M152 202h135.59 M468 202h102 M784 202h106.4"/>
+    <path stroke="#bca8ff" d="M152 253h110.39 M468 253h79.6 M784 253h150.22"/>
+  </g>
+  <g fill="#eef4ff" text-anchor="end" font-size="19">
+    <text x="424" y="158">15.42 req/s</text>
+    <text x="424" y="209" font-weight="bold" fill="#54e7ce">19.37 req/s</text>
+    <text x="424" y="260">15.77 req/s</text>
+    <text x="730" y="158">3.87 GB</text>
+    <text x="730" y="209">2.55 GB</text>
+    <text x="730" y="260" font-weight="bold" fill="#bca8ff">1.99 GB</text>
+    <text x="1046" y="158" font-weight="bold">7.34%</text>
+    <text x="1046" y="209">7.60%</text>
+    <text x="1046" y="260">10.73%</text>
+  </g>
+  <text x="34" y="313" font-size="18" fill="#54e7ce">FP8 vs BF16</text>
+  <text x="182" y="313" font-size="18" fill="#eef4ff">26% higher throughput   ·   34% smaller weights   ·   0.26 percentage points higher WER</text>
+</svg>
