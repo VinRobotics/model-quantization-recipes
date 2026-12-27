@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="406" viewBox="0 0 1080 406" font-family="DejaVu Sans, sans-serif">
+  <title>Quantization recipes by model and workload</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="0.75">
+      <stop stop-color="#10283b"/>
+      <stop offset="1" stop-color="#181831"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="406" rx="22" fill="url(#bg)"/>
+  <g transform="translate(26 28)" fill="#5de7cc">
+    <path d="M0 7L15 0 30 7 15 14Z M0 14L15 21 30 14 M0 21L15 28 30 21" stroke="#5de7cc" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <text x="46" y="22" font-size="23" font-weight="bold">Checkpoint export</text>
+    <rect y="50" width="328" height="90" rx="12" fill="#5de7cc" fill-opacity=".08"/>
+    <text x="17" y="86" font-size="21" font-weight="bold" fill="#f7faff">Gemma 4</text>
+    <text x="17" y="116" font-size="19">Five quantization presets</text>
+    <rect y="152" width="328" height="90" rx="12" fill="#5de7cc" fill-opacity=".08"/>
+    <text x="17" y="188" font-size="21" font-weight="bold" fill="#f7faff">Qwen3.6-27B</text>
+    <text x="17" y="218" font-size="19">YAML scheme selection</text>
+    <rect y="254" width="328" height="90" rx="12" fill="#5de7cc" fill-opacity=".08"/>
+    <text x="17" y="290" font-size="21" font-weight="bold" fill="#f7faff">Qwen3.6-35B-A3B</text>
+    <text x="17" y="320" font-size="19">MoE layer exclusions</text>
+  </g>
+  <g transform="translate(376 28)" fill="#92bcff">
+    <path d="M0 11V17 M6 6V22 M12 0V28 M18 9V19 M24 3V25 M30 11V17" stroke="#92bcff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <text x="46" y="22" font-size="23" font-weight="bold">Vision &amp; speech</text>
+    <rect y="50" width="328" height="90" rx="12" fill="#92bcff" fill-opacity=".08"/>
+    <text x="17" y="86" font-size="21" font-weight="bold" fill="#f7faff">Cosmos Reason2</text>
+    <text x="17" y="116" font-size="19">NVFP4 for 2B and 8B</text>
+    <rect y="152" width="328" height="90" rx="12" fill="#92bcff" fill-opacity=".08"/>
+    <text x="17" y="188" font-size="21" font-weight="bold" fill="#f7faff">Qwen3.8-27B</text>
+    <text x="17" y="218" font-size="19">Static and dynamic FP8</text>
+    <rect y="254" width="328" height="90" rx="12" fill="#92bcff" fill-opacity=".08"/>
+    <text x="17" y="290" font-size="21" font-weight="bold" fill="#f7faff">Qwen3-ASR 1.7B</text>
+    <text x="17" y="320" font-size="19">RTX serving and Jetson ASR</text>
+  </g>
+  <g transform="translate(726 28)" fill="#ceadff">
+    <path d="M5 4H25V24H5Z M11 10H19V18H11Z M10 0V4 M20 0V4 M10 24V28 M20 24V28 M0 9H5 M0 19H5 M25 9H30 M25 19H30" stroke="#ceadff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <text x="46" y="22" font-size="23" font-weight="bold">Jetson Thor</text>
+    <rect y="50" width="328" height="90" rx="12" fill="#ceadff" fill-opacity=".08"/>
+    <text x="17" y="86" font-size="21" font-weight="bold" fill="#f7faff">Qwen4-35B-A3B</text>
+    <text x="17" y="116" font-size="19">Mixed NVFP4 and FP8</text>
+    <rect y="152" width="328" height="90" rx="12" fill="#ceadff" fill-opacity=".08"/>
+    <text x="17" y="188" font-size="21" font-weight="bold" fill="#f7faff">InternVLA-N1-DualVLN</text>
+    <text x="17" y="218" font-size="19">Navigation calibration</text>
+    <rect y="254" width="328" height="90" rx="12" fill="#ceadff" fill-opacity=".08"/>
+    <text x="17" y="290" font-size="21" font-weight="bold" fill="#f7faff">Alpamayo 2 Edge</text>
+    <text x="17" y="320" font-size="19">Closed-loop evaluation</text>
+  </g>
+</svg>
