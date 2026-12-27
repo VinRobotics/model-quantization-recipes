@@ -1,6 +1,7 @@
 """Launch FoldQuantVLA with the selected policy's isolated interpreter."""
 
 import argparse
+import json
 import shlex
 import subprocess
 from pathlib import Path
@@ -12,9 +13,17 @@ POLICIES = {
 }
 
 
+PRESETS = {
+    "w8a8": ("w8a8_sr", "w8a8_sh"),
+    "w4a4": ("w4a4_srg", "w4a4_shg"),
+    "w4a4-od8": ("w4a4_srg", "w4a4_shg"),
+}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("policy", choices=POLICIES)
+    parser.add_argument("--preset", choices=PRESETS, help="Override the policy defaults")
     parser.add_argument("--root", type=Path, required=True, help="FoldQuantVLA checkout")
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--dataset", type=Path, required=True)
@@ -27,6 +36,7 @@ def main():
         parser.error("--num-calib must be positive")
 
     folder, checkpoint_flag, action_flag, llm = POLICIES[args.policy]
+    llm, action = PRESETS.get(args.preset, (llm, "w4a4_shg"))
     model = args.root.resolve() / "models" / folder
     python = model / ".venv/bin/python"
     if not (model / "foldquant_integration/quantize.py").is_file():
@@ -37,9 +47,11 @@ def main():
         checkpoint_flag, str(args.checkpoint.resolve()),
         "--dataset-path", str(args.dataset.resolve()),
         "--output-dir", str(output),
-        "--llm-scheme", llm, action_flag, "w4a4_shg",
+        "--llm-scheme", llm, action_flag, action,
         "--num-calib", str(args.num_calib), "--seed", str(args.seed),
     ]
+    if args.preset == "w4a4-od8":
+        command.extend(["--llm-params", json.dumps({"site_bits": {"o": 8, "down": 8}})])
     if args.policy == "groot":
         command.extend(["--embodiment-tag", "libero_sim"])
     else:
