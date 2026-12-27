@@ -4,7 +4,7 @@ Quantize language, vision, speech, and robot navigation models for NVIDIA GPUs. 
 
 [Recipes](#choose-a-recipe) · [Quick start](#quick-start) · [Benchmarks](#benchmarks) · [Contributing](CONTRIBUTING.md)
 
-[![Nine recipes for checkpoint export, vision and speech, and Jetson Thor deployment](docs/assets/overview.svg)](#choose-a-recipe)
+[![Checkpoint export, vision and speech, Jetson Thor deployment, and FoldQuantVLA policies](docs/assets/overview.svg)](#choose-a-recipe)
 
 ## Choose a recipe
 
@@ -18,6 +18,15 @@ Select a model for setup instructions or open a published checkpoint on Hugging 
 | [Cosmos Reason2](recipes/cosmos-reason2/) | llmcompressor | NVFP4 | [2B NVFP4](https://huggingface.co/vrfai/Cosmos-Reason2-2B-NVFP4) · [8B NVFP4](https://huggingface.co/vrfai/Cosmos-Reason2-8B-NVFP4) |
 | [Qwen3.8-27B](recipes/qwen38-27b/) | llmcompressor | Static FP8, dynamic FP8, NVFP4 | [FP8](https://huggingface.co/vrfai/Qwen3.8-27B-FP8) · [Dynamic FP8](https://huggingface.co/vrfai/Qwen3.8-27B-FP8-dynamic) · [NVFP4](https://huggingface.co/vrfai/Qwen3.8-27B-NVFP4) |
 | [Qwen3-ASR 1.7B](recipes/qwen3-asr/) | ModelOpt | FP8, NVFP4, INT8 SmoothQuant, INT4 AWQ | [All four formats](recipes/qwen3-asr/README.md#pretrained-checkpoints-vllm) |
+
+### Vision-language-action policies
+
+Start with [published FoldQuantVLA checkpoints](https://huggingface.co/collections/vrfai/foldquantvla) to skip calibration. The [recipe](recipes/foldquant-vla/) shows how to inspect the actual schemes before downloading weights. The table lists defaults for fresh calibration.
+
+| Policy | Language decoder | Action module | Output |
+| :--- | :--- | :--- | :--- |
+| [GR00T N1.7](recipes/foldquant-vla/README.md#groot-n17) | Qwen3-VL W8A8 | DiT W4A4 | Fake-quantized PyTorch checkpoint |
+| [π0.5](recipes/foldquant-vla/README.md#π05) | PaliGemma W4A4 | Gemma expert W4A4 | Fake-quantized PyTorch checkpoint |
 
 ### Jetson Thor deployment
 
