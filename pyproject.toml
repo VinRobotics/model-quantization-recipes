@@ -10,6 +10,8 @@ authors = [
 license = { text = "BSD-3-Clause" }
 
 [project.optional-dependencies]
+# Checkpoint downloads only. Each policy runs in its own FoldQuantVLA environment.
+foldquant-vla = ["huggingface-hub>=0.36.2"]
 gemma4 = [
   "torch>=2.3",
   "transformers==4.57.6",
