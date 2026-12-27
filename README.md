@@ -21,12 +21,12 @@ Select a model for setup instructions or open a published checkpoint on Hugging 
 
 ### Vision-language-action policies
 
-Start with [published FoldQuantVLA checkpoints](https://huggingface.co/collections/vrfai/foldquantvla) to skip calibration. The [recipe](recipes/foldquant-vla/) shows how to inspect the actual schemes before downloading weights. The table lists defaults for fresh calibration.
+Start with [published FoldQuantVLA checkpoints](https://huggingface.co/collections/vrfai/foldquantvla) to skip calibration. The [recipe](recipes/foldquant-vla/) shows how to inspect the actual schemes before downloading weights. Both policies support three calibration presets. W4A4 o/d8 keeps the decoder’s `o_proj` and `down_proj` at INT8.
 
-| Policy | Language decoder | Action module | Output |
+| Policy | Language decoder | Action module | Calibration presets |
 | :--- | :--- | :--- | :--- |
-| [GR00T N1.7](recipes/foldquant-vla/README.md#groot-n17) | Qwen3-VL W8A8 | DiT W4A4 | Fake-quantized PyTorch checkpoint |
-| [π0.5](recipes/foldquant-vla/README.md#π05) | PaliGemma W4A4 | Gemma expert W4A4 | Fake-quantized PyTorch checkpoint |
+| [GR00T N1.7](recipes/foldquant-vla/README.md#groot-n17) | Qwen3-VL | DiT | W8A8 · W4A4 · W4A4 o/d8 |
+| [π0.5](recipes/foldquant-vla/README.md#π05) | PaliGemma | Gemma expert | W8A8 · W4A4 · W4A4 o/d8 |
 
 ### Jetson Thor deployment
 

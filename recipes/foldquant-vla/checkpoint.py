@@ -17,7 +17,10 @@ def inspect_manifest(path, policy):
         raise ValueError(f"Expected {FAMILIES[policy]}, found {data.get('family')}")
     if not data.get("weights", {}).get("files") or not data.get("modules"):
         raise ValueError("Missing weight files or module metadata")
-    return {name: module["scheme"] for name, module in data["modules"].items()}
+    schemes = {name: module["scheme"] for name, module in data["modules"].items()}
+    config = data["modules"].get("llm", {}).get("config", {})
+    overrides = config.get("site_bits") or (config.get("params") or {}).get("site_bits") or {}
+    return {"schemes": schemes, "llm_site_bits": overrides}
 
 
 def main():
@@ -34,10 +37,10 @@ def main():
         parser.error("Cannot resolve the checkpoint revision")
     manifest = hf_hub_download(args.repo_id, "foldquant_quant.json", revision=revision)
     try:
-        schemes = inspect_manifest(manifest, args.policy)
+        metadata = inspect_manifest(manifest, args.policy)
     except (KeyError, ValueError) as error:
         parser.error(str(error))
-    print(json.dumps({"revision": revision, "schemes": schemes}, indent=2), flush=True)
+    print(json.dumps({"revision": revision, **metadata}, indent=2), flush=True)
     if args.output:
         snapshot_download(args.repo_id, revision=revision, local_dir=args.output)
 

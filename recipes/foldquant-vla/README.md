@@ -20,10 +20,26 @@ python recipes/foldquant-vla/checkpoint.py "$POLICY" "$REPO_ID" \
 ```
 
 The helper checks the family and packed v1 format in `foldquant_quant.json`.
-For other formats, follow the model card. Published schemes may differ from
-the calibration defaults below.
+For other formats, follow the model card. Check both `schemes` and `llm_site_bits`.
+W4A4 and W4A4 o/d8 share the same scheme names. The o/d8 variant
+reports `{"o": 8, "down": 8}` in the decoder overrides.
 
-## Calibration defaults
+## Calibration presets
+
+Both policies accept the same presets. The bit widths describe
+the quantized projections in the decoder and action module only.
+
+| `--preset` | Language decoder | DiT or Gemma expert | Decoder overrides |
+| --- | --- | --- | --- |
+| `w8a8` | `w8a8_sr` | `w8a8_sh` | None |
+| `w4a4` | `w4a4_srg` | `w4a4_shg` | None |
+| `w4a4-od8` | `w4a4_srg` | `w4a4_shg` | INT8 for attention `o_proj` and MLP `down_proj` |
+
+For o/d8, QKV and the fused gate/up projections stay at W4A4.
+The action module also stays at W4A4. See the
+[FoldQuant scheme definitions](https://github.com/hungho77/FoldQuantVLA/blob/e5d20f516b8ae85d1ec2ef5c769feefc9734c1a8/README.md#schemes).
+
+### Defaults when omitting `--preset`
 
 Quantize the language decoder and action module separately using the
 [FoldQuantVLA adapters](https://github.com/hungho77/FoldQuantVLA/tree/e5d20f516b8ae85d1ec2ef5c769feefc9734c1a8/models).
@@ -81,11 +97,11 @@ calibration observations and seed 0. Append `--dry-run` to preview either
 command with only the source checkout and Python installed.
 
 ```bash
-python recipes/foldquant-vla/quantize.py groot --root "$FQ" \
+python recipes/foldquant-vla/quantize.py groot --preset w8a8 --root "$FQ" \
   --checkpoint /data/GR00T-N1.7-LIBERO/libero_10 \
   --dataset /data/libero --output outputs/groot-n17
 
-python recipes/foldquant-vla/quantize.py pi05 --root "$FQ" \
+python recipes/foldquant-vla/quantize.py pi05 --preset w4a4-od8 --root "$FQ" \
   --checkpoint /data/pi05_libero \
   --dataset /data/libero --output outputs/pi05
 ```
@@ -103,7 +119,7 @@ if [ "$POLICY" = groot ]; then MODEL_DIR=groot_n1_7; fi
 ```
 
 For fresh runs, the launcher runs `foldquant.quantized info` after calibration. Check that
-both module schemes match the table. The output is a fake-quantized PyTorch
+both module schemes and any decoder overrides match the selected preset. The output is a fake-quantized PyTorch
 checkpoint with quantization metadata. Native low-bit inference requires a
 separate ONNX export and TensorRT engine build on the target platform.
 

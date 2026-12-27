@@ -23,9 +23,16 @@ class RecipeTests(unittest.TestCase):
                 "modules": {"expert": {"scheme": "w4a4_shg"}},
             }
             path.write_text(json.dumps(data))
-            self.assertEqual(checkpoint.inspect_manifest(path, "pi05"), {"expert": "w4a4_shg"})
+            self.assertEqual(checkpoint.inspect_manifest(path, "pi05")["schemes"], {"expert": "w4a4_shg"})
             with self.assertRaises(ValueError):
                 checkpoint.inspect_manifest(path, "groot")
+            data["modules"]["llm"] = {"scheme": "w4a4_srg", "config": {}}
+            path.write_text(json.dumps(data))
+            self.assertEqual(checkpoint.inspect_manifest(path, "pi05")["llm_site_bits"], {})
+            bits = {"o": 8, "down": 8}
+            data["modules"]["llm"]["config"]["site_bits"] = bits
+            path.write_text(json.dumps(data))
+            self.assertEqual(checkpoint.inspect_manifest(path, "pi05")["llm_site_bits"], bits)
             data["format_version"] = 2
             path.write_text(json.dumps(data))
             with self.assertRaises(ValueError):
@@ -72,6 +79,23 @@ class RecipeTests(unittest.TestCase):
                     self.assertIn(action, command.args[0])
                     self.assertIn("w4a4_shg", command.args[0])
                     self.assertIn("info", info.args[0])
+                for preset, llm, expert in (
+                    ("w8a8", "w8a8_sr", "w8a8_sh"),
+                    ("w4a4", "w4a4_srg", "w4a4_shg"),
+                    ("w4a4-od8", "w4a4_srg", "w4a4_shg"),
+                ):
+                    with self.subTest(policy=name, preset=preset), patch.object(
+                        sys, "argv", args + ["--preset", preset]
+                    ), patch("subprocess.run") as run:
+                        quantize.main()
+                        cmd = run.call_args_list[0].args[0]
+                        self.assertEqual(cmd[cmd.index("--llm-scheme") + 1], llm)
+                        self.assertEqual(cmd[cmd.index(action) + 1], expert)
+                        if preset == "w4a4-od8":
+                            params = json.loads(cmd[cmd.index("--llm-params") + 1])
+                            self.assertEqual(params, {"site_bits": {"o": 8, "down": 8}})
+                        else:
+                            self.assertNotIn("--llm-params", cmd)
 
 
 if __name__ == "__main__":
